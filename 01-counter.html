@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Counter</title>
+</head>
+<body>
+
+  <button id="clickBtn">Click me</button>
+  <p id="count" style="font-size: 16px;">0</p>
+
+  <script>
+    let count = 0;
+    let size = 16;
+
+    const btn = document.getElementById("clickBtn");
+    const countPara = document.getElementById("count");
+
+    btn.addEventListener("click", function () {
+      count = count + 1;
+      size = size + 2;
+
+      countPara.textContent = count;
+      countPara.style.fontSize = size + "px";
+    });
+  </script>
+
+</body>
+</html>

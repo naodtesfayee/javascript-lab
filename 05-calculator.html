@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Full Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f7;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+
+    .calc-box {
+      background-color: #161b22;
+      padding: 20px;
+      border-radius: 16px;
+      width: 290px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .screen {
+      background-color: #212832;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: right;
+      margin-bottom: 16px;
+      min-height: 64px;
+    }
+
+    .expr {
+      font-size: 14px;
+      color: #9da7b3;
+      min-height: 18px;
+    }
+
+    .value {
+      font-size: 30px;
+      font-weight: bold;
+      margin-top: 4px;
+      word-wrap: break-word;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button.key {
+      padding: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #303846;
+      color: #ffffff;
+    }
+
+    button.key:hover {
+      filter: brightness(1.1);
+    }
+
+    .key-clear {
+      background-color: #5c6678;
+    }
+
+    .key-op {
+      background-color: #eab308;
+      color: #161b22;
+    }
+
+    .key-eq {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calc-box">
+    <div class="screen">
+      <div class="expr" id="exprDisplay"></div>
+      <div class="value" id="mainDisplay">0</div>
+    </div>
+
+    <div class="keypad">
+      <button class="key key-clear" type="button" onclick="clearCalc()">C</button>
+      <button class="key key-clear" type="button" onclick="backspace()">⌫</button>
+      <button class="key key-op" type="button" onclick="setOperator('%')">%</button>
+      <button class="key key-op" type="button" onclick="setOperator('÷')">÷</button>
+
+      <button class="key" type="button" onclick="addDigit('7')">7</button>
+      <button class="key" type="button" onclick="addDigit('8')">8</button>
+      <button class="key" type="button" onclick="addDigit('9')">9</button>
+      <button class="key key-op" type="button" onclick="setOperator('×')">×</button>
+
+      <button class="key" type="button" onclick="addDigit('4')">4</button>
+      <button class="key" type="button" onclick="addDigit('5')">5</button>
+      <button class="key" type="button" onclick="addDigit('6')">6</button>
+      <button class="key key-op" type="button" onclick="setOperator('-')">-</button>
+
+      <button class="key" type="button" onclick="addDigit('1')">1</button>
+      <button class="key" type="button" onclick="addDigit('2')">2</button>
+      <button class="key" type="button" onclick="addDigit('3')">3</button>
+      <button class="key key-op" type="button" onclick="setOperator('+')">+</button>
+
+      <button class="key span-2" type="button" onclick="addDigit('0')">0</button>
+      <button class="key" type="button" onclick="addDecimal()">.</button>
+      <button class="key key-eq" type="button" onclick="computeResult()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let firstNum = "";
+    let operator = "";
+    let secondNum = "";
+    let enteringSecond = false;
+    let finishedCalc = false;
+
+    const mainDisplay = document.getElementById("mainDisplay");
+    const exprDisplay = document.getElementById("exprDisplay");
+
+    function refreshScreen() {
+      if (!enteringSecond) {
+        mainDisplay.textContent = firstNum === "" ? "0" : firstNum;
+      } else {
+        exprDisplay.textContent = firstNum + " " + operator;
+        mainDisplay.textContent = secondNum === "" ? firstNum : secondNum;
+      }
+    }
+
+    function addDigit(digit) {
+      if (mainDisplay.textContent === "Error") {
+        clearCalc();
+      }
+      if (finishedCalc && !enteringSecond) {
+        firstNum = "";
+        exprDisplay.textContent = "";
+        finishedCalc = false;
+      }
+
+      if (!enteringSecond) {
+        firstNum += digit;
+      } else {
+        secondNum += digit;
+      }
+      refreshScreen();
+    }
+
+    function addDecimal() {
+      if (mainDisplay.textContent === "Error") {
+        clearCalc();
+      }
+      if (!enteringSecond) {
+        if (!firstNum.includes(".")) {
+          firstNum = firstNum === "" ? "0." : firstNum + ".";
+        }
+      } else {
+        if (!secondNum.includes(".")) {
+          secondNum = secondNum === "" ? "0." : secondNum + ".";
+        }
+      }
+      refreshScreen();
+    }
+
+    function setOperator(op) {
+      if (mainDisplay.textContent === "Error") {
+        clearCalc();
+        return;
+      }
+      if (firstNum === "") {
+        firstNum = "0";
+      }
+      if (enteringSecond && secondNum !== "") {
+        computeResult();
+      }
+      operator = op;
+      enteringSecond = true;
+      finishedCalc = false;
+      refreshScreen();
+    }
+
+    function backspace() {
+      if (mainDisplay.textContent === "Error") {
+        clearCalc();
+        return;
+      }
+      if (!enteringSecond) {
+        firstNum = firstNum.slice(0, -1);
+      } else if (secondNum !== "") {
+        secondNum = secondNum.slice(0, -1);
+      }
+      refreshScreen();
+    }
+
+    function clearCalc() {
+      firstNum = "";
+      operator = "";
+      secondNum = "";
+      enteringSecond = false;
+      finishedCalc = false;
+      exprDisplay.textContent = "";
+      mainDisplay.textContent = "0";
+    }
+
+    function computeResult() {
+      if (!enteringSecond || secondNum === "") return;
+
+      const a = parseFloat(firstNum);
+      const b = parseFloat(secondNum);
+      let answer = 0;
+
+      if (operator === "+") {
+        answer = a + b;
+      } else if (operator === "-") {
+        answer = a - b;
+      } else if (operator === "×") {
+        answer = a * b;
+      } else if (operator === "÷") {
+        if (b === 0) {
+          exprDisplay.textContent = firstNum + " ÷ " + secondNum;
+          mainDisplay.textContent = "Error";
+          firstNum = "";
+          secondNum = "";
+          operator = "";
+          enteringSecond = false;
+          return;
+        }
+        answer = a / b;
+      } else if (operator === "%") {
+        if (b === 0) {
+          exprDisplay.textContent = firstNum + " % " + secondNum;
+          mainDisplay.textContent = "Error";
+          firstNum = "";
+          secondNum = "";
+          operator = "";
+          enteringSecond = false;
+          return;
+        }
+        answer = a % b;
+      }
+
+      answer = Math.round(answer * 1e8) / 1e8;
+
+      exprDisplay.textContent = firstNum + " " + operator + " " + secondNum;
+      mainDisplay.textContent = answer;
+
+      firstNum = String(answer);
+      secondNum = "";
+      operator = "";
+      enteringSecond = false;
+      finishedCalc = true;
+    }
+
+    document.addEventListener("keydown", function (event) {
+      const k = event.key;
+      if (k >= "0" && k <= "9") addDigit(k);
+      else if (k === ".") addDecimal();
+      else if (k === "+") setOperator("+");
+      else if (k === "-") setOperator("-");
+      else if (k === "*") setOperator("×");
+      else if (k === "/") {
+        event.preventDefault();
+        setOperator("÷");
+      } else if (k === "%") setOperator("%");
+      else if (k === "Enter" || k === "=") computeResult();
+      else if (k === "Backspace") backspace();
+      else if (k === "Escape" || k.toLowerCase() === "c") clearCalc();
+    });
+  </script>
+
+</body>
+</html>

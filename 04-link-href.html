@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Read a Link</title>
+</head>
+<body>
+
+  <p>
+    <a id="sampleLink" href="https://act.edu.et/">Visit our college</a>
+    <button id="readHrefBtn" type="button">Show href</button>
+  </p>
+
+  <p id="hrefOutput"></p>
+
+  <script>
+    const readBtn = document.getElementById("readHrefBtn");
+    const sampleLink = document.getElementById("sampleLink");
+    const hrefOutput = document.getElementById("hrefOutput");
+
+    readBtn.addEventListener("click", function () {
+      hrefOutput.textContent = sampleLink.getAttribute("href");
+    });
+  </script>
+
+</body>
+</html>

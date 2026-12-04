@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grade Calculator</title>
+</head>
+<body>
+
+  <p>
+    <label for="studentName">Name:</label>
+    <input type="text" id="studentName">
+  </p>
+  <p>
+    <label for="studentMark">Mark:</label>
+    <input type="number" id="studentMark">
+    <button id="gradeBtn" type="button">Get grade</button>
+  </p>
+
+  <p id="gradeOutput"></p>
+
+  <script>
+    const gradeBtn = document.getElementById("gradeBtn");
+    const gradeOutput = document.getElementById("gradeOutput");
+
+    gradeBtn.addEventListener("click", function () {
+      const name = document.getElementById("studentName").value.trim();
+      const rawMark = document.getElementById("studentMark").value;
+      const mark = Number(rawMark);
+
+      if (name === "") {
+        gradeOutput.textContent = "Please enter a student name.";
+        return;
+      }
+
+      if (rawMark === "" || Number.isNaN(mark) || mark < 0 || mark > 100) {
+        gradeOutput.textContent = "Mark must be between 0 and 100.";
+        return;
+      }
+
+      let letter = "F";
+      if (mark >= 90) {
+        letter = "A";
+      } else if (mark >= 80) {
+        letter = "B";
+      } else if (mark >= 70) {
+        letter = "C";
+      } else if (mark >= 60) {
+        letter = "D";
+      }
+
+      gradeOutput.textContent = name + ": " + mark + " → " + letter;
+    });
+  </script>
+
+</body>
+</html>

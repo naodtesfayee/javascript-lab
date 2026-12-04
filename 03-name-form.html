@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Name Form</title>
+</head>
+<body>
+
+  <form id="greetingForm">
+    <p>
+      <label for="firstName">First name:</label>
+      <input type="text" id="firstName" required>
+    </p>
+    <p>
+      <label for="lastName">Last name:</label>
+      <input type="text" id="lastName" required>
+    </p>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="greetingOutput"></p>
+
+  <script>
+    const form = document.getElementById("greetingForm");
+    const output = document.getElementById("greetingOutput");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const first = document.getElementById("firstName").value.trim();
+      const last = document.getElementById("lastName").value.trim();
+
+      output.textContent = "Hello, " + first + " " + last;
+    });
+  </script>
+
+</body>
+</html>

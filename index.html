@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Lab Assignment - NAOD TESFAYE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f6f1f8;
+      color: #26142b;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #6b1438, #7e22ce);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(107, 20, 56, 0.2);
+      margin-bottom: 26px;
+    }
+
+    .header-card h1 {
+      font-size: 25px;
+      letter-spacing: 0.7px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .student-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 11px 16px;
+      border-radius: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4a0e27;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .exercise-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      color: #26142b;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 10px;
+      border: 1px solid #e6d6ec;
+      box-shadow: 0 2px 6px rgba(74, 14, 39, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      font-weight: 600;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-2px);
+      border-color: #7e22ce;
+      box-shadow: 0 8px 16px rgba(126, 34, 206, 0.14);
+      color: #6b1438;
+    }
+
+    .ex-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .ex-num {
+      display: inline-block;
+      background-color: #f3e8ff;
+      color: #6b1438;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+
+    .arrow {
+      color: #7e22ce;
+      font-size: 16px;
+    }
+
+    .exercise-card:hover .arrow {
+      color: #6b1438;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-card">
+      <h1>JAVASCRIPT LAB ASSIGNMENT</h1>
+      <div class="student-info">
+        <span><strong>Name:</strong> NAOD TESFAYE</span>
+        <span><strong>ID:</strong> RDCS-057-24B</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Exercises</h2>
+    <div class="grid">
+      <a class="exercise-card" href="01-counter.html">
+        <span class="ex-left"><span class="ex-num">01</span>Click Counter</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="02-multiples.html">
+        <span class="ex-left"><span class="ex-num">02</span>Sum of Multiples</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="03-name-form.html">
+        <span class="ex-left"><span class="ex-num">03</span>Name Form</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="04-link-href.html">
+        <span class="ex-left"><span class="ex-num">04</span>Read a Link</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="05-calculator.html">
+        <span class="ex-left"><span class="ex-num">05</span>Full Calculator</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="06-grade.html">
+        <span class="ex-left"><span class="ex-num">06</span>Grade Calculator</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="07-triangle.html">
+        <span class="ex-left"><span class="ex-num">07</span>Star Triangle</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="08-print.html">
+        <span class="ex-left"><span class="ex-num">08</span>Print the Page</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="09-day-time.html">
+        <span class="ex-left"><span class="ex-num">09</span>Day and Time</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="exercise-card" href="10-array.html">
+        <span class="ex-left"><span class="ex-num">10</span>Add to an Array</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

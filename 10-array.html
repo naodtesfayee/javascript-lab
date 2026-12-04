@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add to an Array</title>
+</head>
+<body>
+
+  <p>
+    <input type="text" id="arrayInput">
+    <button id="addBtn" type="button">Add</button>
+    <button id="displayBtn" type="button">Display</button>
+  </p>
+
+  <div id="arrayList"></div>
+
+  <script>
+    const items = [];
+
+    const arrayInput = document.getElementById("arrayInput");
+    const addBtn = document.getElementById("addBtn");
+    const displayBtn = document.getElementById("displayBtn");
+    const arrayList = document.getElementById("arrayList");
+
+    addBtn.addEventListener("click", function () {
+      if (arrayInput.value !== "") {
+        items.push(arrayInput.value);
+        arrayInput.value = "";
+        arrayInput.focus();
+      }
+    });
+
+    displayBtn.addEventListener("click", function () {
+      arrayList.textContent = "";
+
+      for (let i = 0; i < items.length; i++) {
+        const p = document.createElement("p");
+        p.style.margin = "4px 0";
+        p.textContent = "Element " + i + " = " + items[i];
+        arrayList.appendChild(p);
+      }
+    });
+  </script>
+
+</body>
+</html>

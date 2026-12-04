@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Print the Page</title>
+</head>
+<body>
+
+  <p>Some text to print on this page.</p>
+  <button id="printPageBtn" type="button">Print this page</button>
+
+  <script>
+    const printPageBtn = document.getElementById("printPageBtn");
+
+    printPageBtn.addEventListener("click", function () {
+      window.print();
+    });
+  </script>
+
+</body>
+</html>
